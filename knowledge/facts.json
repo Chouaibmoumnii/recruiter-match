@@ -1,0 +1,178 @@
+{
+  "$comment": "Every claim Recruiter Match can make about Chouaib. Validated by Chouaib. evidence: professional = used in a paid role; built = built in a project (public or documented); listed = on the CV, no public proof.",
+  "sources": [
+    {
+      "id": "millesima",
+      "kind": "experience",
+      "title": "Full-Stack Developer · Millesima Technologies",
+      "period": "Feb 2025 – Sep 2025",
+      "summary": "Event management and live-streaming platform on the MERN stack, with an AI module."
+    },
+    {
+      "id": "tas",
+      "kind": "experience",
+      "title": "Full-Stack Developer, intern · T.A.S",
+      "period": "Jul 2024 – Sep 2024",
+      "summary": "Spring Boot + Angular application with a Web3 layer and ML predictions, deployed on Azure."
+    },
+    {
+      "id": "axelites",
+      "kind": "experience",
+      "title": "Web Developer, intern · Axelites",
+      "period": "Feb 2022 – Jun 2022",
+      "summary": "Blockchain-based campus finance platform for 5,000+ students."
+    },
+    {
+      "id": "looyas",
+      "kind": "experience",
+      "title": "Android Developer, intern · Looyas",
+      "period": "Jul 2021 – Sep 2021",
+      "summary": "Fitness-tracking Android app in Java."
+    },
+    {
+      "id": "xtensus",
+      "kind": "experience",
+      "title": "Web Developer, intern · Xtensus",
+      "period": "Jul 2020 – Sep 2020",
+      "summary": "E-commerce site for computer hardware."
+    },
+    {
+      "id": "poki",
+      "kind": "project",
+      "title": "POKI (founder, in development)",
+      "period": "Aug 2026 – now",
+      "summary": "Community app where pet owners look after each other's pets. Not public yet."
+    },
+    {
+      "id": "barbera",
+      "kind": "project",
+      "title": "Barbera (client, in development)",
+      "summary": "Salon and barber booking for Tunisia: mobile app, bilingual website and admin. Not public yet."
+    },
+    {
+      "id": "believe-permis",
+      "kind": "project",
+      "title": "Believe Permis",
+      "summary": "Website for a driving school near Paris (client work, live).",
+      "url": "https://github.com/Chouaibmoumnii/believe-permis-case-study",
+      "demo": "https://believe-permis-website-85a12a.netlify.app",
+      "image": "believe-permis"
+    },
+    {
+      "id": "robosim",
+      "kind": "project",
+      "title": "RoboSim Scene Manager",
+      "summary": "Full-stack 3D scene editor for robotics simulation.",
+      "url": "https://github.com/Chouaibmoumnii/robosim-scene-manager",
+      "image": "robosim"
+    },
+    {
+      "id": "task-manager",
+      "kind": "project",
+      "title": "Task Manager",
+      "summary": "Type-safe full-stack TypeScript task manager.",
+      "url": "https://github.com/Chouaibmoumnii/task-manager",
+      "image": "task-manager"
+    },
+    {
+      "id": "campus-microservices",
+      "kind": "project",
+      "title": "Campus Microservices",
+      "summary": "University platform as Spring Cloud microservices (ESPRIT team project).",
+      "url": "https://github.com/Chouaibmoumnii/campus-microservices",
+      "image": "campus-microservices"
+    },
+    {
+      "id": "campus-portal",
+      "kind": "project",
+      "title": "Campus Portal",
+      "summary": "Angular client for the campus microservices platform.",
+      "url": "https://github.com/Chouaibmoumnii/campus-portal",
+      "image": "campus-portal"
+    },
+    {
+      "id": "recruiter-match",
+      "kind": "project",
+      "title": "Recruiter Match (this tool)",
+      "summary": "LLM-assisted job matching grounded in validated facts.",
+      "url": "https://github.com/Chouaibmoumnii/recruiter-match"
+    },
+    {
+      "id": "esprit",
+      "kind": "education",
+      "title": "Engineering degree, Full-Stack Development · ESPRIT, Tunis",
+      "period": "Sep 2022 – Nov 2025",
+      "summary": "Engineering degree (bac+5), certifications and languages."
+    },
+    {
+      "id": "cv-skills",
+      "kind": "cv",
+      "title": "Skills listed on the CV",
+      "summary": "Skills Chouaib lists on his CV without a public project to show."
+    }
+  ],
+  "facts": [
+    { "id": "mil-mern", "source": "millesima", "evidence": "professional", "skills": ["mongodb", "express", "react", "nodejs", "javascript", "rest-api"], "text": "Built an event management and live-streaming platform on the MERN stack (MongoDB, Express, React, Node.js)." },
+    { "id": "mil-reco", "source": "millesima", "evidence": "professional", "skills": ["recommender-systems", "machine-learning"], "text": "Engineered the platform's AI module, including personalised event recommendations." },
+    { "id": "mil-predict", "source": "millesima", "evidence": "professional", "skills": ["predictive-analytics", "machine-learning"], "text": "Built predictive engagement analytics and automated insight generation for event organisers." },
+    { "id": "mil-realtime", "source": "millesima", "evidence": "professional", "skills": ["realtime", "live-streaming"], "text": "Integrated live streaming with real-time chat, polls and Q&A." },
+    { "id": "mil-moderation", "source": "millesima", "evidence": "professional", "skills": ["content-moderation", "nlp"], "text": "Added AI-powered content moderation and content suggestions to the live features." },
+    { "id": "mil-devops", "source": "millesima", "evidence": "professional", "skills": ["docker", "ci-cd"], "text": "Containerised the full stack with Docker and shipped it through CI/CD to cloud infrastructure." },
+
+    { "id": "tas-stack", "source": "tas", "evidence": "professional", "skills": ["spring-boot", "java", "angular", "typescript", "rest-api"], "text": "Built a full-stack application with a Spring Boot back end and an Angular front end." },
+    { "id": "tas-web3", "source": "tas", "evidence": "professional", "skills": ["ethereum", "smart-contracts"], "text": "Added a Web3 layer for tournament governance and on-chain result verification." },
+    { "id": "tas-ml", "source": "tas", "evidence": "professional", "skills": ["machine-learning", "predictive-analytics"], "text": "Developed machine-learning models for match-outcome prediction and player performance analytics." },
+    { "id": "tas-azure", "source": "tas", "evidence": "professional", "skills": ["azure", "ci-cd"], "text": "Automated provisioning and deployment on Microsoft Azure with CI/CD pipelines." },
+
+    { "id": "axe-platform", "source": "axelites", "evidence": "professional", "skills": ["react", "nextjs", "nodejs", "cms", "javascript"], "text": "Built a campus finance platform for 5,000+ students: React / Next.js front end, Node.js API and Sanity CMS." },
+    { "id": "axe-solidity", "source": "axelites", "evidence": "professional", "skills": ["solidity", "smart-contracts", "ethereum", "defi"], "text": "Designed and deployed Solidity smart contracts for tuition, housing and dining payments." },
+    { "id": "axe-wallet", "source": "axelites", "evidence": "professional", "skills": ["auth", "defi"], "text": "Implemented wallet-based authentication, on-chain transaction verification and audit trails." },
+
+    { "id": "loo-android", "source": "looyas", "evidence": "professional", "skills": ["android", "java", "sqlite", "rest-api"], "text": "Developed a fitness-tracking Android app in Java and XML with SQLite and a calorie-calculation API." },
+    { "id": "xte-ecom", "source": "xtensus", "evidence": "professional", "skills": ["javascript", "html-css", "php", "mysql", "sql"], "text": "Built an e-commerce site with JavaScript, Bootstrap, PHP and MySQL." },
+
+    { "id": "poki-founder", "source": "poki", "evidence": "built", "skills": ["product-ownership", "react-native", "nestjs", "mongodb", "typescript"], "text": "Founder of POKI, building the React Native app and the NestJS + MongoDB API (in development)." },
+    { "id": "poki-a11y", "source": "poki", "evidence": "built", "skills": ["accessibility", "react-native"], "text": "Works on mobile layouts that stay usable at the largest system text sizes." },
+
+    { "id": "bar-mobile", "source": "barbera", "evidence": "built", "skills": ["react-native", "expo", "typescript", "push-notifications", "client-delivery"], "text": "Built the Barbera mobile app with React Native, Expo SDK 54 and TypeScript, including push notifications." },
+    { "id": "bar-web", "source": "barbera", "evidence": "built", "skills": ["i18n", "react-native"], "text": "Built a bilingual French / Arabic website with right-to-left layout." },
+    { "id": "bar-api", "source": "barbera", "evidence": "built", "skills": ["nodejs", "mongodb", "serverless", "rest-api", "auth", "security"], "text": "Built the Node.js API on MongoDB Atlas, deployed as serverless functions, with server-side roles, rate limiting and input validation." },
+    { "id": "bar-tests", "source": "barbera", "evidence": "built", "skills": ["testing"], "text": "Covered the booking engine and business rules with 41 test files." },
+
+    { "id": "bp-next", "source": "believe-permis", "evidence": "built", "skills": ["nextjs", "react", "typescript", "tailwind", "static-hosting", "client-delivery"], "text": "Delivered a Next.js static-export website (TypeScript, Tailwind CSS) for a client, hosted on Netlify." },
+    { "id": "bp-quality", "source": "believe-permis", "evidence": "built", "skills": ["e2e-testing", "accessibility", "testing"], "text": "Wrote 20 Playwright tests, including axe accessibility checks and a visual-regression snapshot." },
+    { "id": "bp-perf", "source": "believe-permis", "evidence": "built", "skills": ["web-performance"], "text": "Reached a Lighthouse score of 100 on desktop, measured on the production build." },
+
+    { "id": "rs-api", "source": "robosim", "evidence": "built", "skills": ["python", "fastapi", "orm", "sql", "rest-api"], "text": "Built a FastAPI + SQLAlchemy API to store and edit 3D scenes." },
+    { "id": "rs-3d", "source": "robosim", "evidence": "built", "skills": ["threejs", "react", "typescript"], "text": "Built a live 3D viewport with React Three Fiber for composing robotics scenes." },
+    { "id": "rs-quality", "source": "robosim", "evidence": "built", "skills": ["pytest", "testing", "github-actions", "ci-cd", "docker"], "text": "Added pytest tests, a GitHub Actions pipeline and Docker Compose." },
+
+    { "id": "tm-client", "source": "task-manager", "evidence": "built", "skills": ["react", "typescript", "state-management"], "text": "Built a React client with TanStack Query for server state." },
+    { "id": "tm-api", "source": "task-manager", "evidence": "built", "skills": ["express", "nodejs", "typescript", "validation", "rest-api"], "text": "Built an Express API in TypeScript with Zod validation." },
+    { "id": "tm-ci", "source": "task-manager", "evidence": "built", "skills": ["github-actions", "ci-cd"], "text": "Type-checks, lints and builds both apps in GitHub Actions on every push." },
+
+    { "id": "cm-arch", "source": "campus-microservices", "evidence": "built", "skills": ["microservices", "spring-boot", "java", "teamwork"], "text": "Team project: a university platform split into Spring Boot microservices behind a Spring Cloud gateway with Eureka discovery." },
+    { "id": "cm-auth", "source": "campus-microservices", "evidence": "built", "skills": ["keycloak", "auth"], "text": "Secured the services with Keycloak." },
+    { "id": "cm-data", "source": "campus-microservices", "evidence": "built", "skills": ["mysql", "mongodb", "docker", "nodejs"], "text": "Services use MySQL and MongoDB (one in Node.js), run with Docker Compose." },
+
+    { "id": "cp-angular", "source": "campus-portal", "evidence": "built", "skills": ["angular", "typescript", "auth", "ui-design"], "text": "Built the Angular client: lazy-loaded back office, JWT interceptor, Angular Material dialogs." },
+
+    { "id": "rm-llm", "source": "recruiter-match", "evidence": "built", "skills": ["llm", "recommender-systems", "cloudflare", "serverless", "typescript", "testing"], "text": "Built this tool: structured LLM extraction, deterministic scoring and cited answers, on Cloudflare Workers." },
+
+    { "id": "edu-degree", "source": "esprit", "evidence": "built", "skills": ["teamwork"], "text": "Engineering degree in Full-Stack Development from ESPRIT, Tunis (2022 – 2025)." },
+    { "id": "edu-azure", "source": "esprit", "evidence": "built", "skills": ["azure"], "text": "Certified Microsoft Azure Fundamentals." },
+    { "id": "edu-hedera", "source": "esprit", "evidence": "built", "skills": ["hedera"], "text": "Completed the Hedera Certification Program (Dar Blockchain)." },
+    { "id": "lang-en", "source": "esprit", "evidence": "professional", "skills": ["english"], "text": "English: professional working proficiency (B2)." },
+    { "id": "lang-fr", "source": "esprit", "evidence": "professional", "skills": ["french"], "text": "French: professional working proficiency (B2)." },
+    { "id": "lang-ar", "source": "esprit", "evidence": "professional", "skills": ["arabic"], "text": "Arabic speaker." },
+    { "id": "lang-es", "source": "esprit", "evidence": "listed", "skills": ["spanish"], "text": "Spanish: intermediate (B1)." },
+
+    { "id": "cv-backend", "source": "cv-skills", "evidence": "listed", "skills": ["django", "flask", "laravel", "symfony"], "text": "Lists Django, Flask, Laravel and Symfony on the CV (coursework and private projects)." },
+    { "id": "cv-data", "source": "cv-skills", "evidence": "listed", "skills": ["postgresql"], "text": "Lists PostgreSQL on the CV." },
+    { "id": "cv-devops", "source": "cv-skills", "evidence": "listed", "skills": ["kubernetes", "jenkins", "linux", "git"], "text": "Lists Kubernetes, Jenkins, Linux and Git on the CV." },
+    { "id": "cv-ai", "source": "cv-skills", "evidence": "listed", "skills": ["tensorflow", "mlops", "nlp"], "text": "Lists TensorFlow, MLOps and NLP on the CV." },
+    { "id": "cv-tests", "source": "cv-skills", "evidence": "listed", "skills": ["jest", "e2e-testing"], "text": "Lists Jest and Cypress on the CV." },
+    { "id": "cv-mobile", "source": "cv-skills", "evidence": "listed", "skills": ["flutter"], "text": "Lists Flutter on the CV." },
+    { "id": "cv-web3", "source": "cv-skills", "evidence": "listed", "skills": ["ipfs", "ethereum"], "text": "Lists IPFS, ethers.js and Web3.js on the CV." }
+  ]
+}
