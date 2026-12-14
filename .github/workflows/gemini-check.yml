@@ -8,6 +8,11 @@ on:
       model:
         description: Model to try
         default: gemini-3.5-flash-lite
+      suite:
+        description: "live (exact API requests) or eval (eval/offers.json)"
+        type: choice
+        options: [live, eval]
+        default: live
 
 permissions:
   contents: read
@@ -15,7 +20,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     defaults:
       run:
         working-directory: worker
@@ -27,8 +32,9 @@ jobs:
           cache: npm
           cache-dependency-path: worker/package-lock.json
       - run: npm ci
-      - run: npx vitest run test/live.test.ts --reporter=verbose
+      - run: npx vitest run "test/$SUITE.test.ts" --reporter=verbose
         env:
           GEMINI_LIVE: "1"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ inputs.model }}
+          SUITE: ${{ inputs.suite }}

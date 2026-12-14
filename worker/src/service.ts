@@ -44,7 +44,7 @@ function view(kb: Knowledge, ids: string[]): FactView[] {
 }
 
 /** One retry for a transient or malformed answer; quota and timeouts would only waste time. */
-async function withRetry(llm: LlmProvider, req: JsonRequest, signal?: AbortSignal): Promise<unknown> {
+export async function withRetry(llm: LlmProvider, req: JsonRequest, signal?: AbortSignal): Promise<unknown> {
   try {
     return await llm.generateJson(req, signal);
   } catch (err) {
