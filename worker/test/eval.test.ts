@@ -88,7 +88,7 @@ describe.skipIf(!live)(`evaluation with ${model}`, () => {
         rows.push({ id: o.id, ok: false, problems: [`error: ${err instanceof Error ? err.message : String(err)}`] });
         failures++;
       }
-      await pause(2500); // stay under the free tier's per-minute limit
+      await pause(7000); // stay under the free tier's per-minute limit
     }
 
     const timed = rows.filter((r) => typeof r.ms === "number").map((r) => r.ms as number).sort((a, b) => a - b);
