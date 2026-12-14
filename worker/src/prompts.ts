@@ -12,6 +12,8 @@ export function extractRequest(jobText: string): JsonRequest {
     system: [
       "You read job descriptions for a software engineering candidate.",
       "List the concrete requirements of the role: technologies, practices, domains, languages.",
+      "List EVERY requirement in the offer, including the ones that match nothing in the catalogue: those are kept with an",
+      "empty tag list, because they show the candidate's gaps. Never leave a requirement out because it is not in the catalogue.",
       "For each requirement give a short label (max 6 words, in English), whether it is a must-have or nice-to-have,",
       "and the skill tag ids (exactly as written before \"=\" in the catalogue) that would satisfy it. Use an empty tag list when nothing in the catalogue fits.",
       "One requirement per technology or skill: split combined items (\"Python and machine learning\" becomes two requirements).",

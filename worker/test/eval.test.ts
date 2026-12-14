@@ -56,10 +56,12 @@ describe.skipIf(!live)(`evaluation with ${model}`, () => {
         const result = matchRequirements(extraction.requirements, knowledge);
         for (const t of o.expectTags ?? []) if (!tags.has(t)) problems.push(`missed ${t}`);
         for (const t of o.notTags ?? []) if (tags.has(t)) problems.push(`overclaimed ${t}`);
-        for (const w of o.gapWords ?? []) {
-          for (const r of result.requirements) {
-            if (mentions(r.label, w) && (r.level === "professional" || r.level === "built")) problems.push(`"${r.label}" shown as ${r.level}`);
-          }
+        for (const entry of o.gapWords ?? []) {
+          const words = entry.split("|");
+          const hits = result.requirements.filter((r) => words.some((w) => mentions(r.label, w)));
+          // A dropped requirement hides a gap and inflates the score.
+          if (hits.length === 0) problems.push(`dropped ${entry}`);
+          for (const r of hits) if (r.level === "professional" || r.level === "built") problems.push(`"${r.label}" shown as ${r.level}`);
         }
         let summary = "";
         let generated = false;

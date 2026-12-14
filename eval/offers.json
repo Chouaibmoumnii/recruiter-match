@@ -1,5 +1,5 @@
 {
-  "note": "Offers written for evaluation, modelled on common job postings. No company or person names. expectTags: tags the extraction must find. notTags: tags that would overclaim. gapWords: requirements whose label contains one of these words must come out as a gap or 'listed', never as built or professional work.",
+  "note": "Offers written for evaluation, modelled on common job postings. No company or person names. expectTags: tags the reading must find. notTags: tags that would overclaim. gapWords: each entry (alternatives separated by |) must appear as a requirement, and that requirement must come out as a gap or 'listed', never as built or professional work.",
   "offers": [
     {
       "id": "frontend-next",
@@ -48,10 +48,8 @@
       ],
       "notTags": [],
       "gapWords": [
-        "Kafka",
-        "Prometheus",
-        "Grafana",
-        "Observability"
+        "Kafka|message broker",
+        "Prometheus|Grafana|Observability"
       ]
     },
     {
@@ -96,8 +94,7 @@
       "notTags": [],
       "gapWords": [
         "Spark",
-        "pandas",
-        "scikit"
+        "pandas|scikit"
       ]
     },
     {
@@ -111,9 +108,7 @@
       ],
       "notTags": [],
       "gapWords": [
-        "vector",
-        "RAG",
-        "Retrieval"
+        "RAG|Retrieval|vector"
       ]
     },
     {
@@ -128,8 +123,7 @@
       ],
       "notTags": [],
       "gapWords": [
-        "Swift",
-        "Kotlin",
+        "Swift|Kotlin|native module",
         "deep link"
       ]
     },
@@ -161,7 +155,7 @@
         "azure"
       ],
       "gapWords": [
-        "AWS",
+        "AWS|EKS",
         "Terraform",
         "Helm",
         "Kubernetes"
@@ -179,8 +173,7 @@
       "notTags": [],
       "gapWords": [
         "Rust",
-        "Foundry",
-        "Hardhat"
+        "Foundry|Hardhat"
       ]
     },
     {
@@ -202,12 +195,13 @@
       "id": "dotnet",
       "text": "Title: .NET Developer\n\nPublic-sector software.  You will modernise a large case-management system used by thousands of civil servants, working closely with analysts and testers.\n\nRequirements:\n- C# and ASP.NET Core\n- SQL Server, Entity Framework\n- Azure DevOps pipelines\n- Unit testing with xUnit",
       "expectTags": [
-        "azure"
+        "ci-cd",
+        "testing"
       ],
       "notTags": [],
       "gapWords": [
         "C#",
-        ".NET",
+        "ASP.NET|.NET",
         "SQL Server",
         "Entity Framework",
         "xUnit"
@@ -227,8 +221,7 @@
         "Airflow",
         "dbt",
         "Kafka",
-        "Snowflake",
-        "BigQuery"
+        "Snowflake|BigQuery"
       ]
     },
     {
