@@ -35,9 +35,10 @@ jobs:
           if [ -n "$current" ]; then
             # Cloudflare refuses to overwrite: remove the old name first, restore it if nothing else works.
             echo "Replacing the existing subdomain"
-            del=$(curl -sS -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$api")
-            if [ "$(echo "$del" | jq -r '.success')" != "true" ]; then
-              echo "::error::Could not release the old subdomain: $(echo "$del" | jq -c '[.errors[]?.message]')"
+            # The DELETE answers with an empty body, so judge it by its HTTP status.
+            code=$(curl -sS -o /dev/null -w "%{http_code}" -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$api")
+            if [ "${code:0:1}" != "2" ]; then
+              echo "::error::Could not release the old subdomain (HTTP $code)"
               exit 1
             fi
             CANDIDATES="$CANDIDATES $current"
