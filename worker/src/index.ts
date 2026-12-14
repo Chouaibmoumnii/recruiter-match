@@ -89,7 +89,8 @@ function llmFailure(err: unknown): { code: string; message: string; status: numb
 function logError(route: string, err: unknown): void {
   // Never log the visitor's text: only what kind of failure happened.
   const kind = err instanceof LlmError ? err.kind : err instanceof NotAJobError ? "not_a_job" : "internal";
-  console.log(JSON.stringify({ route, kind }));
+  // LlmError messages are our own (e.g. "model returned 400"); other errors could quote input, so they get no detail.
+  console.log(JSON.stringify({ route, kind, detail: err instanceof LlmError ? err.message : undefined }));
 }
 
 export async function handle(req: Request, env: Env, deps: Deps = {}): Promise<Response> {

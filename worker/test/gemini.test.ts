@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { GeminiProvider, toGeminiSchema } from "../src/llm/gemini";
 import { LlmError } from "../src/llm/provider";
 
@@ -60,5 +60,24 @@ describe("GeminiProvider", () => {
     expect(await kinds(429, {})).toBe("quota");
     expect(await kinds(500, {})).toBe("upstream");
     expect(await kinds(200, ok("not json"))).toBe("bad_output");
+  });
+
+  describe("with the platform fetch", () => {
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("calls fetch unbound, as Workers require", async () => {
+      // Workers throw "Illegal invocation" when fetch runs with another `this`.
+      const strictFetch = function (this: unknown) {
+        if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+        return Promise.resolve(
+          Response.json({ candidates: [{ content: { parts: [{ text: '{"ok":true}' }] } }] }),
+        );
+      };
+      vi.stubGlobal("fetch", strictFetch);
+      const llm = new GeminiProvider("k", "gemini-2.5-flash");
+      await expect(
+        llm.generateJson({ system: "s", user: "u", schema: { type: "object", properties: { ok: { type: "boolean" } } } }),
+      ).resolves.toEqual({ ok: true });
+    });
   });
 });

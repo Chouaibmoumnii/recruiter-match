@@ -25,7 +25,8 @@ export class GeminiProvider implements LlmProvider {
   constructor(
     private readonly apiKey: string,
     private readonly model: string,
-    private readonly fetchImpl: typeof fetch = fetch,
+    // Wrapped: on Workers, calling a stored `fetch` as a method throws "Illegal invocation".
+    private readonly fetchImpl: typeof fetch = (input, init) => fetch(input, init),
   ) {
     this.name = `gemini:${model}`;
   }

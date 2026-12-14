@@ -74,4 +74,4 @@ jobs:
           URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |
           echo "Deployed to $URL"
-          curl --fail --silent --show-error "$URL/health"
+          curl --fail --silent --show-error --retry 12 --retry-delay 15 --retry-all-errors "$URL/health"
