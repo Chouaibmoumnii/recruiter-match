@@ -74,7 +74,7 @@ export function writeRequest(role: string, result: MatchResult, kb: Knowledge): 
     system: [
       "You write for recruiters about the candidate Chouaib Moumni, in English, plain and factual, no hype.",
       "Use ONLY the facts provided. Every claim must cite the fact ids it relies on.",
-      "summary: 2 sentences, max 280 characters, on how he fits the role.",
+      "summary: 2 sentences, max 280 characters, on how his experience fits the role. Do not give him the role's job title (not \"he is an AI Engineer\").",
       "projects: for each SOURCE, one sentence (max 200 characters) on why it is relevant to this role, citing 1 to 3 fact ids from that SOURCE only.",
       "Never mention skills that are not in the facts. Do not mention the score.",
       "Put fact ids only in the factIds fields, never inside the text.",
