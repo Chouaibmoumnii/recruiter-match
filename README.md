@@ -30,6 +30,10 @@ flowchart LR
 | Quality | Vitest (43 tests, plus a manual live check against the real model), strict TypeScript, GitHub Actions |
 | Safety | Origin allow-list, per-visitor and global rate limits, input size limits, secrets only in the Worker |
 
+## Evaluation
+
+15 job offers plus two adversarial texts, run against the real model: see [eval/RESULTS.md](eval/RESULTS.md) for the latest results and what they changed.
+
 ## Run the tests
 
 ```bash
