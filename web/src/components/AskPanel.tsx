@@ -4,6 +4,18 @@ import { ApiError, type AskResponse } from "../api/types";
 import { QUESTIONS } from "../content";
 import { LevelBadge } from "./Evidence";
 
+const RANK = { professional: 3, built: 2, listed: 1 } as const;
+
+/** One line per source, with the strongest evidence cited from it. */
+function bySource(facts: AskResponse["facts"]): AskResponse["facts"] {
+  const best = new Map<string, AskResponse["facts"][number]>();
+  for (const f of facts) {
+    const seen = best.get(f.source);
+    if (!seen || RANK[f.evidence] > RANK[seen.evidence]) best.set(f.source, f);
+  }
+  return [...best.values()];
+}
+
 interface Turn {
   question: string;
   answer?: AskResponse;
@@ -39,7 +51,7 @@ export function AskPanel() {
   return (
     <section id="ask" className="panel ask" aria-labelledby={`${id}-title`}>
       <div className="panel-head">
-        <h3 id={`${id}-title`}>Ask about my work</h3>
+        <h2 id={`${id}-title`} className="panel-title">Ask about my work</h2>
         <p className="small muted">Answers come only from documented facts, with sources. No evidence, no answer.</p>
       </div>
 
@@ -55,8 +67,8 @@ export function AskPanel() {
                   <p>{t.answer.answer}</p>
                   {t.answer.facts.length > 0 && (
                     <ul className="sources">
-                      {t.answer.facts.map((f) => (
-                        <li key={f.id}>
+                      {bySource(t.answer.facts).map((f) => (
+                        <li key={f.source}>
                           <LevelBadge level={f.evidence} />
                           {f.url ? (
                             <a href={f.url} target="_blank" rel="noreferrer">
