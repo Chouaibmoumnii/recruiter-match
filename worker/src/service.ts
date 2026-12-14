@@ -1,6 +1,6 @@
 import type { Knowledge, Source } from "./knowledge";
 import { matchRequirements, type MatchResult } from "./match";
-import { LlmError, type LlmProvider } from "./llm/provider";
+import { LlmError, type JsonRequest, type LlmProvider } from "./llm/provider";
 import { askRequest, extractRequest, writeRequest } from "./prompts";
 import { fallbackWriting, parseAnswer, parseExtraction, parseWriting, type Answer, type Writing } from "./validate";
 
@@ -43,6 +43,18 @@ function view(kb: Knowledge, ids: string[]): FactView[] {
     .map((f) => ({ id: f.id, text: f.text, evidence: f.evidence }));
 }
 
+/** One retry for a transient or malformed answer; quota and timeouts would only waste time. */
+async function withRetry(llm: LlmProvider, req: JsonRequest, signal?: AbortSignal): Promise<unknown> {
+  try {
+    return await llm.generateJson(req, signal);
+  } catch (err) {
+    if (!(err instanceof LlmError) || err.kind === "quota" || err.kind === "timeout" || signal?.aborted) throw err;
+    console.log(JSON.stringify({ retry: true, kind: err.kind, detail: err.message }));
+    await new Promise((r) => setTimeout(r, 400));
+    return llm.generateJson(req, signal);
+  }
+}
+
 export async function runMatch(
   jobText: string,
   llm: LlmProvider,
@@ -51,7 +63,7 @@ export async function runMatch(
   signal?: AbortSignal,
 ): Promise<MatchResponse> {
   onStage("reading");
-  const extraction = parseExtraction(await llm.generateJson(extractRequest(jobText), signal));
+  const extraction = parseExtraction(await withRetry(llm, extractRequest(jobText), signal));
   if (!extraction.isJobDescription || extraction.requirements.length === 0) throw new NotAJobError();
 
   onStage("matching");
@@ -64,15 +76,7 @@ export async function runMatch(
   } else {
     const request = writeRequest(extraction.role, result, kb);
     try {
-      let raw: unknown;
-      try {
-        raw = await llm.generateJson(request, signal);
-      } catch (err) {
-        // One retry for a transient or malformed answer; quota and timeouts would only waste time.
-        if (!(err instanceof LlmError) || err.kind === "quota" || err.kind === "timeout") throw err;
-        raw = await llm.generateJson(request, signal);
-      }
-      writing = parseWriting(raw, result);
+      writing = parseWriting(await withRetry(llm, request, signal), result);
     } catch (err) {
       // The numbers are already computed; a failed write-up must not lose them.
       if (!(err instanceof LlmError)) throw err;
@@ -117,7 +121,7 @@ export interface AskResponse extends Answer {
 }
 
 export async function runAsk(question: string, llm: LlmProvider, kb: Knowledge, signal?: AbortSignal): Promise<AskResponse> {
-  const answer = parseAnswer(await llm.generateJson(askRequest(question, kb), signal), kb);
+  const answer = parseAnswer(await withRetry(llm, askRequest(question, kb), signal), kb);
   return {
     ...answer,
     facts: answer.factIds.map((id) => {
