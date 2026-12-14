@@ -63,6 +63,23 @@ describe.skipIf(!live)(`live model ${model}`, () => {
     }, 60_000);
   }
 
+  it("reads each example 4 times and reports any failure", async () => {
+    const { LlmError } = await import("../src/llm/provider");
+    const report: string[] = [];
+    for (const ex of EXAMPLES) {
+      for (let i = 0; i < 4; i++) {
+        const t = Date.now();
+        try {
+          await llm.generateJson(extractRequest(ex.text));
+          report.push(`${ex.label} #${i}: ok ${Date.now() - t}ms`);
+        } catch (err) {
+          report.push(`${ex.label} #${i}: ${err instanceof LlmError ? err.kind + " " + err.message : String(err)} ${Date.now() - t}ms`);
+        }
+      }
+    }
+    console.log(JSON.stringify({ extractionRuns: report }));
+  }, 180_000);
+
   it("answers a question with sources", async () => {
     const res = await runAsk("Has he deployed to Azure?", llm, knowledge);
     console.log(JSON.stringify({ answerable: res.answerable, answer: res.answer }));
