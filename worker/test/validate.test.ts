@@ -77,3 +77,29 @@ describe("parseAnswer", () => {
     }
   });
 });
+
+describe("model output clean-up", async () => {
+  const { stripInlineIds, parseExtraction } = await import("../src/validate");
+  const { extractRequest } = await import("../src/prompts");
+
+  it("removes inline fact ids the model sometimes writes", () => {
+    expect(stripInlineIds("Built an AI module [mil-reco, mil-predict]. Also moderation [mil-moderation].")).toBe(
+      "Built an AI module. Also moderation.",
+    );
+    expect(stripInlineIds("Uses React [and more]")).toBe("Uses React [and more]");
+  });
+
+  it("accepts tags whatever their case and drops unknown ones", () => {
+    const ex = parseExtraction({ requirements: [{ label: "React", importance: "must", tags: [" React ", "cobol"] }] });
+    expect(ex.requirements[0].tags).toEqual(["react"]);
+  });
+
+  it("keeps the extraction schema small enough for Gemini (no large enum)", () => {
+    const enums: number[] = [];
+    JSON.stringify(extractRequest("x").schema, (_k, v) => {
+      if (v && Array.isArray(v.enum)) enums.push(v.enum.length);
+      return v;
+    });
+    expect(Math.max(0, ...enums)).toBeLessThanOrEqual(10);
+  });
+});

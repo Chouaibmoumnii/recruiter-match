@@ -13,7 +13,7 @@ export function extractRequest(jobText: string): JsonRequest {
       "You read job descriptions for a software engineering candidate.",
       "List the concrete requirements of the role: technologies, practices, domains, languages.",
       "For each requirement give a short label (max 6 words, in English), whether it is a must-have or nice-to-have,",
-      "and the skill tags from the catalogue that would satisfy it. Use an empty tag list when nothing in the catalogue fits.",
+      "and the skill tag ids (exactly as written before \"=\" in the catalogue) that would satisfy it. Use an empty tag list when nothing in the catalogue fits.",
       "Do not invent requirements that are not in the text. Return at most 15 requirements, most important first.",
       "Set isJobDescription to false if the text is not a job description.",
       UNTRUSTED,
@@ -36,7 +36,9 @@ export function extractRequest(jobText: string): JsonRequest {
             properties: {
               label: { type: "string" },
               importance: { type: "string", enum: ["must", "nice"] },
-              tags: { type: "array", items: { type: "string", enum: SKILL_TAGS }, maxItems: 4 },
+              // No enum here: ~80 values nested in an array is rejected by Gemini as too complex.
+              // The catalogue is in the instructions and parseExtraction drops unknown tags.
+              tags: { type: "array", items: { type: "string", description: "Tag id from the catalogue" }, maxItems: 4 },
             },
             required: ["label", "importance", "tags"],
           },
@@ -71,6 +73,7 @@ export function writeRequest(role: string, result: MatchResult, kb: Knowledge): 
       "summary: 2 sentences, max 280 characters, on how he fits the role.",
       "projects: for each SOURCE, one sentence (max 200 characters) on why it is relevant to this role, citing 1 to 3 fact ids from that SOURCE only.",
       "Never mention skills that are not in the facts. Do not mention the score.",
+      "Put fact ids only in the factIds fields, never inside the text.",
     ].join("\n"),
     user: [
       `Role: ${role.slice(0, 80)}`,
@@ -116,6 +119,7 @@ export function askRequest(question: string, kb: Knowledge): JsonRequest {
       "If the facts do not answer the question, set answerable to false and do not guess.",
       "Questions unrelated to his professional profile are not answerable.",
       UNTRUSTED,
+      "Put fact ids only in the factIds fields, never inside the text.",
       "",
       "Facts:",
       facts,

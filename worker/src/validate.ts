@@ -20,7 +20,10 @@ export function parseExtraction(raw: unknown): Extraction {
     const label = clip(r.label, 60);
     if (!label) continue;
     const importance: Importance = r.importance === "nice" ? "nice" : "must";
-    const tags = (Array.isArray(r.tags) ? r.tags : []).filter((t): t is string => typeof t === "string").filter(isSkillTag);
+    const tags = (Array.isArray(r.tags) ? r.tags : [])
+      .filter((t): t is string => typeof t === "string")
+      .map((t) => t.trim().toLowerCase())
+      .filter(isSkillTag);
     requirements.push({ label, importance, tags: [...new Set(tags)].slice(0, 4) });
   }
   return {
@@ -68,6 +71,11 @@ export function fallbackWriting(result: MatchResult): Writing {
  * Accepts the model's text only where every cited fact was actually given to it
  * for that project. Anything else falls back to the template, claim by claim.
  */
+/** Ids belong in the factIds fields; models sometimes also write them inline as "[a-b, c-d]". */
+export function stripInlineIds(text: string): string {
+  return text.replace(/\s*\[[a-z0-9]+(?:-[a-z0-9]+)*(?:\s*,\s*[a-z0-9]+(?:-[a-z0-9]+)*)*\]/g, "").replace(/\s+([.,;:])/g, "$1").trim();
+}
+
 export function parseWriting(raw: unknown, result: MatchResult): Writing {
   const fallback = fallbackWriting(result);
   const o = (raw ?? {}) as Record<string, unknown>;
@@ -75,7 +83,7 @@ export function parseWriting(raw: unknown, result: MatchResult): Writing {
   for (const r of result.requirements) for (const id of r.factIds) allowed.add(id);
 
   const summaryIds = (Array.isArray(o.summaryFactIds) ? o.summaryFactIds : []).filter((x): x is string => typeof x === "string");
-  const summary = clip(o.summary, 320);
+  const summary = stripInlineIds(clip(o.summary, 320));
   const summaryOk = summary.length >= 20 && summaryIds.length > 0 && summaryIds.every((id) => allowed.has(id));
 
   const notes = Array.isArray(o.projects) ? (o.projects as Array<Record<string, unknown>>) : [];
@@ -85,7 +93,7 @@ export function parseWriting(raw: unknown, result: MatchResult): Writing {
     const note = notes.find((n) => n.sourceId === fb.sourceId);
     if (!note) return fb;
     const ids = (Array.isArray(note.factIds) ? note.factIds : []).filter((x): x is string => typeof x === "string");
-    const why = clip(note.why, 240);
+    const why = stripInlineIds(clip(note.why, 240));
     if (why.length < 15 || ids.length === 0 || !ids.every((id) => own.has(id))) return fb;
     return { sourceId: fb.sourceId, why, factIds: ids, generated: true };
   });
@@ -110,7 +118,7 @@ export const UNANSWERABLE =
 export function parseAnswer(raw: unknown, kb: Knowledge): Answer {
   const o = (raw ?? {}) as Record<string, unknown>;
   const ids = (Array.isArray(o.factIds) ? o.factIds : []).filter((x): x is string => typeof x === "string");
-  const answer = clip(o.answer, 600);
+  const answer = stripInlineIds(clip(o.answer, 600));
   if (o.answerable !== true || ids.length === 0 || !answer || !ids.every((id) => kb.factById.has(id))) {
     return { answerable: false, answer: UNANSWERABLE, factIds: [] };
   }
