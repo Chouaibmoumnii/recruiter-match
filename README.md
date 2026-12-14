@@ -2,7 +2,7 @@
 
 Paste a job description and see how Chouaib Moumni fits the role: a match score, the three projects to look at first with the evidence behind them, and the gaps — stated plainly.
 
-> Work in progress — the web page and live demo land this week.
+> Work in progress — the live demo goes online once the API is deployed.
 
 ## How it works
 
@@ -24,13 +24,23 @@ flowchart LR
 
 | | |
 |---|---|
+| Web | React 19, Vite, TypeScript, GitHub Pages — light and dark, mobile first, accessible |
 | API | Cloudflare Workers, TypeScript, streaming NDJSON progress |
 | AI | Gemini (structured JSON output) behind a small provider interface |
-| Quality | Vitest (34 tests), strict TypeScript, GitHub Actions |
+| Quality | Vitest (38 tests), strict TypeScript, GitHub Actions |
 | Safety | Origin allow-list, per-visitor and global rate limits, input size limits, secrets only in the Worker |
 
 ## Run the tests
 
 ```bash
 cd worker && npm ci && npm test
+cd ../web && npm ci && npm test
 ```
+
+## Try the page locally
+
+```bash
+cd worker && npm ci && cd ../web && npm ci && npm run dev:mock
+```
+
+`dev:mock` runs the real matching code in the browser with a keyword stand-in for the AI, so no key is needed. It is never part of the published build (CI checks this).
