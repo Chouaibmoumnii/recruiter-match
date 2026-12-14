@@ -4,6 +4,8 @@ Paste a job description and see how Chouaib Moumni fits the role: a match score,
 
 **Live:** https://chouaibmoumnii.github.io/recruiter-match/ — paste a job description, see how I fit, with evidence.
 
+[![Recruiter Match: paste an offer, get a score, the projects to look at first with evidence, and a grounded Q&A](docs/demo.gif)](https://chouaibmoumnii.github.io/recruiter-match/)
+
 ## How it works
 
 ```mermaid
@@ -24,7 +26,7 @@ flowchart LR
 
 | | |
 |---|---|
-| Web | React 19, Vite, TypeScript, GitHub Pages — light and dark, mobile first, accessible |
+| Web | React 19, Vite, TypeScript, GitHub Pages — light and dark, mobile first, no axe-core violation (WCAG 2.1 AA) |
 | API | Cloudflare Workers, TypeScript, streaming NDJSON progress |
 | AI | Gemini 3.5 Flash-Lite (structured JSON output) behind a small provider interface, one retry on overload |
 | Quality | Vitest (43 tests, plus a manual live check against the real model), strict TypeScript, GitHub Actions |
