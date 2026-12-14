@@ -2,7 +2,7 @@
 
 Paste a job description and see how Chouaib Moumni fits the role: a match score, the three projects to look at first with the evidence behind them, and the gaps — stated plainly.
 
-> Work in progress — the live demo goes online once the API is deployed.
+**Live:** https://chouaibmoumnii.github.io/recruiter-match/ — paste a job description, see how I fit, with evidence.
 
 ## How it works
 
@@ -26,8 +26,8 @@ flowchart LR
 |---|---|
 | Web | React 19, Vite, TypeScript, GitHub Pages — light and dark, mobile first, accessible |
 | API | Cloudflare Workers, TypeScript, streaming NDJSON progress |
-| AI | Gemini (structured JSON output) behind a small provider interface |
-| Quality | Vitest (38 tests), strict TypeScript, GitHub Actions |
+| AI | Gemini 3.5 Flash-Lite (structured JSON output) behind a small provider interface, one retry on overload |
+| Quality | Vitest (43 tests, plus a manual live check against the real model), strict TypeScript, GitHub Actions |
 | Safety | Origin allow-list, per-visitor and global rate limits, input size limits, secrets only in the Worker |
 
 ## Run the tests
