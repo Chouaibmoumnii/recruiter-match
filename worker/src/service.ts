@@ -50,7 +50,8 @@ async function withRetry(llm: LlmProvider, req: JsonRequest, signal?: AbortSigna
   } catch (err) {
     if (!(err instanceof LlmError) || err.kind === "quota" || err.kind === "timeout" || signal?.aborted) throw err;
     console.log(JSON.stringify({ retry: true, kind: err.kind, detail: err.message }));
-    await new Promise((r) => setTimeout(r, 400));
+    // Google answers 503 "high demand" in short spikes: give it a moment.
+    await new Promise((r) => setTimeout(r, 1500));
     return llm.generateJson(req, signal);
   }
 }
