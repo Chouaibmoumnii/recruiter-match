@@ -32,7 +32,16 @@ jobs:
             echo "### Subdomain: \`$current.workers.dev\` (already set)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          [ -n "$current" ] && echo "Replacing the existing subdomain"
+          if [ -n "$current" ]; then
+            # Cloudflare refuses to overwrite: remove the old name first, restore it if nothing else works.
+            echo "Replacing the existing subdomain"
+            del=$(curl -sS -X DELETE -H "Authorization: Bearer $CF_TOKEN" "$api")
+            if [ "$(echo "$del" | jq -r '.success')" != "true" ]; then
+              echo "::error::Could not release the old subdomain: $(echo "$del" | jq -c '[.errors[]?.message]')"
+              exit 1
+            fi
+            CANDIDATES="$CANDIDATES $current"
+          fi
           for name in $CANDIDATES; do
             res=$(curl -sS -X PUT -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
               --data "{\"subdomain\":\"$name\"}" "$api")
