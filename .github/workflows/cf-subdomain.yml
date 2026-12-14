@@ -1,0 +1,40 @@
+name: Cloudflare subdomain (one-off)
+
+# Run by hand once: a new Cloudflare account needs a workers.dev subdomain before
+# Workers can be published there. Names are neutral on purpose (no personal name).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CANDIDATES: "fitmatch fit-match rmatch-api"
+    steps:
+      - name: Register a workers.dev subdomain if the account has none
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain"
+          current=$(curl -sS -H "Authorization: Bearer $CF_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          if [ -n "$current" ]; then
+            echo "Already registered: $current.workers.dev"
+            echo "### Subdomain: \`$current.workers.dev\` (already set)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          for name in $CANDIDATES; do
+            res=$(curl -sS -X PUT -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              --data "{\"subdomain\":\"$name\"}" "$api")
+            if [ "$(echo "$res" | jq -r '.success')" = "true" ]; then
+              echo "Registered: $name.workers.dev"
+              echo "### Subdomain: \`$name.workers.dev\` (registered)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "$name not available: $(echo "$res" | jq -c '[.errors[]?.message]')"
+          done
+          echo "::error::No candidate name could be registered"
+          exit 1
