@@ -3,6 +3,9 @@ import { GeminiProvider } from "./llm/gemini";
 import { LlmError, type LlmProvider } from "./llm/provider";
 import { NotAJobError, runAsk, runMatch, type Stage } from "./service";
 
+/** gemini-2.5-flash is closed to new accounts; Google points to this one. */
+const DEFAULT_MODEL = "gemini-3.5-flash-lite";
+
 export interface RateLimiter {
   limit(options: { key: string }): Promise<{ success: boolean }>;
 }
@@ -70,7 +73,7 @@ async function underLimit(req: Request, env: Env): Promise<boolean> {
 function provider(env: Env, deps: Deps): LlmProvider | null {
   if (deps.llm) return deps.llm;
   if (!env.GEMINI_API_KEY) return null;
-  return new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL || "gemini-2.5-flash");
+  return new GeminiProvider(env.GEMINI_API_KEY, env.GEMINI_MODEL || DEFAULT_MODEL);
 }
 
 function llmFailure(err: unknown): { code: string; message: string; status: number } {
@@ -100,7 +103,7 @@ export async function handle(req: Request, env: Env, deps: Deps = {}): Promise<R
   if (req.method === "OPTIONS") return new Response(null, { status: origin ? 204 : 403, headers: cors(origin) });
 
   if (req.method === "GET" && url.pathname === "/health") {
-    return json({ ok: true, facts: knowledge.facts.length, model: env.GEMINI_MODEL || "gemini-2.5-flash" }, 200, origin);
+    return json({ ok: true, facts: knowledge.facts.length, model: env.GEMINI_MODEL || DEFAULT_MODEL }, 200, origin);
   }
 
   if (req.method !== "POST" || (url.pathname !== "/match" && url.pathname !== "/ask")) {

@@ -6,7 +6,7 @@
   "workers_dev": true,
   "vars": {
     "ALLOWED_ORIGINS": "https://chouaibmoumnii.github.io,http://localhost:5173",
-    "GEMINI_MODEL": "gemini-2.5-flash"
+    "GEMINI_MODEL": "gemini-3.5-flash-lite"
   },
   // GEMINI_API_KEY is a secret, set by the deploy workflow from a GitHub secret.
   "ratelimits": [
