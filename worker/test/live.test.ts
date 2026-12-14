@@ -40,17 +40,20 @@ describe.skipIf(!live)(`live model ${model}`, () => {
       const result = matchRequirements(extraction.requirements, knowledge);
       try {
         const raw = (await llm.generateJson(writeRequest(extraction.role, result, knowledge))) as {
+          summary?: string;
           summaryFactIds?: string[];
-          projects?: Array<{ sourceId: string; factIds?: string[] }>;
+          projects?: Array<{ sourceId: string; why?: string; factIds?: string[] }>;
         };
         const allowed = new Set([...result.top.flatMap((m) => m.facts.map((f) => f.id)), ...result.requirements.flatMap((r) => r.factIds)]);
         console.log(
           JSON.stringify({
             example: ex.label,
+            summaryChars: raw.summary?.length ?? 0,
+            summaryIds: raw.summaryFactIds ?? [],
             badSummaryIds: (raw.summaryFactIds ?? []).filter((id) => !allowed.has(id)),
             projects: (raw.projects ?? []).map((p) => {
               const own = new Set(result.top.find((t) => t.source.id === p.sourceId)?.facts.map((f) => f.id) ?? []);
-              return { sourceId: p.sourceId, foreignIds: (p.factIds ?? []).filter((id) => !own.has(id)) };
+              return { sourceId: p.sourceId, whyChars: p.why?.length ?? 0, ids: p.factIds ?? [], foreignIds: (p.factIds ?? []).filter((id) => !own.has(id)) };
             }),
           }),
         );

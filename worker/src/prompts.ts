@@ -86,7 +86,7 @@ export function writeRequest(role: string, result: MatchResult, kb: Knowledge): 
       "",
       projects,
     ].join("\n"),
-    maxOutputTokens: 1200,
+    maxOutputTokens: 2048,
     schema: {
       type: "object",
       properties: {

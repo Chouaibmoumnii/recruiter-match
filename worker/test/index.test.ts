@@ -104,6 +104,25 @@ describe("HTTP API", () => {
     expect(data.generated).toBe(false);
   });
 
+  it("retries a malformed write-up once before falling back", async () => {
+    let calls = 0;
+    const llm = new FakeLlm({
+      extract: EXTRACTION,
+      write: () => {
+        calls++;
+        if (calls === 1) throw new LlmError("model returned invalid JSON", "bad_output");
+        return {
+          summary: "Professional MERN and AI experience matching the core of this role.",
+          summaryFactIds: ["mil-mern"],
+          projects: [],
+        };
+      },
+    });
+    const out = await lines(await handle(post("/match", { job: JOB }), env, { llm }));
+    expect(calls).toBe(2);
+    expect((out.at(-1)!.data as Record<string, unknown>).generated).toBe(true);
+  });
+
   it("reports text that is not a job description", async () => {
     const llm = new FakeLlm({ extract: { isJobDescription: false, role: "", requirements: [] } });
     const out = await lines(await handle(post("/match", { job: JOB }), env, { llm }));

@@ -62,11 +62,21 @@ export async function runMatch(
   if (result.top.length === 0) {
     writing = fallbackWriting(result);
   } else {
+    const request = writeRequest(extraction.role, result, kb);
     try {
-      writing = parseWriting(await llm.generateJson(writeRequest(extraction.role, result, kb), signal), result);
+      let raw: unknown;
+      try {
+        raw = await llm.generateJson(request, signal);
+      } catch (err) {
+        // One retry for a transient or malformed answer; quota and timeouts would only waste time.
+        if (!(err instanceof LlmError) || err.kind === "quota" || err.kind === "timeout") throw err;
+        raw = await llm.generateJson(request, signal);
+      }
+      writing = parseWriting(raw, result);
     } catch (err) {
       // The numbers are already computed; a failed write-up must not lose them.
       if (!(err instanceof LlmError)) throw err;
+      console.log(JSON.stringify({ route: "match", stage: "writing", kind: err.kind, detail: err.message }));
       writing = fallbackWriting(result);
     }
   }
