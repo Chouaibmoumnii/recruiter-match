@@ -59,7 +59,17 @@ export class GeminiProvider implements LlmProvider {
     }
 
     if (res.status === 429) throw new LlmError("model quota exceeded", "quota");
-    if (!res.ok) throw new LlmError(`model returned ${res.status}`, "upstream");
+    if (!res.ok) {
+      // Google's own error text (about the request shape or the key), never the prompt.
+      let reason = "";
+      try {
+        const err = (await res.json()) as { error?: { status?: string; message?: string } };
+        reason = [err.error?.status, err.error?.message].filter(Boolean).join(": ").slice(0, 200);
+      } catch {
+        /* not JSON */
+      }
+      throw new LlmError(`model returned ${res.status}${reason ? ` (${reason})` : ""}`, "upstream");
+    }
 
     const body = (await res.json()) as {
       candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;

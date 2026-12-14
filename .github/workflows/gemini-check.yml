@@ -1,7 +1,7 @@
-name: Gemini key check (manual)
+name: Gemini live check (manual)
 
-# Calls Gemini once with the stored key and prints only the HTTP status and
-# Google's error status/message, never the key or the request.
+# Runs worker/test/live.test.ts against the real model with the stored key:
+# the exact requests the API sends. Prints results and Google's error text, never the key.
 on:
   workflow_dispatch:
     inputs:
@@ -15,18 +15,20 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 2
-    env:
-      KEY: ${{ secrets.GEMINI_API_KEY }}
-      MODEL: ${{ inputs.model }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: worker
     steps:
-      - name: Key format (length and prefix only)
-        run: echo "length=${#KEY} prefix=${KEY:0:3}… whitespace=$([[ "$KEY" =~ [[:space:]] ]] && echo yes || echo no)"
-      - name: generateContent
-        run: |
-          code=$(curl -sS -o out.json -w "%{http_code}" \
-            -H "x-goog-api-key: $KEY" -H "content-type: application/json" \
-            -d '{"contents":[{"parts":[{"text":"Reply with {\"ok\":true}"}]}],"generationConfig":{"responseMimeType":"application/json"}}' \
-            https://generativelanguage.googleapis.com/v1beta/models/$MODEL:generateContent)
-          echo "HTTP $code"
-          jq -c '{error: (.error | if . then {code, status, message} else null end), text: .candidates[0].content.parts[0].text}' out.json
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+      - run: npm ci
+      - run: npx vitest run test/live.test.ts --reporter=verbose
+        env:
+          GEMINI_LIVE: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
